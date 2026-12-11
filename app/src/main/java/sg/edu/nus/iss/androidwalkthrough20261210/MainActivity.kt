@@ -1,8 +1,10 @@
 package sg.edu.nus.iss.androidwalkthrough20261210
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -27,6 +29,14 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun processSubmit() {
-        Toast.makeText(this@MainActivity, "Submitted Successfully", Toast.LENGTH_SHORT).show()
+        var txtName = findViewById<EditText>(R.id.editTextText)
+        var txtDate = findViewById<EditText>(R.id.editTextDate)
+
+        var intent = Intent(this@MainActivity, DisplayMainActivity::class.java)
+        intent.putExtra("name", txtName.text.toString())
+        intent.putExtra("date", txtDate.text.toString())
+        startActivity(intent)
+
+//        Toast.makeText(this@MainActivity, "Submitted Successfully", Toast.LENGTH_SHORT).show()
     }
 }
